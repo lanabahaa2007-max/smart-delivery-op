@@ -127,7 +127,7 @@ def main():
    found=False
    for i in range(3):
        if center[i] and center[i].get_TrackingCode == trackingcode:
-          print(f'Shipment found: {trackingcode}-{center[i].Description}')
+          print(f'Shipment found: {trackingcode}-{center[i].get_Description}')
           found=True
           break
        else:
