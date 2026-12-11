@@ -21,45 +21,45 @@ print(addr2.GetFullAddess())
 
 class Shipment:
     def __init__(self, trackingcode, description, weight, deliveryfee, destination):
-        self._trackingcode = trackingcode
-        self._description = description
-        self._weight = weight
-        self._deliveryfee = deliveryfee
+        self.__trackingcode = trackingcode
+        self.__description = description
+        self.__weight = weight
+        self.__deliveryfee = deliveryfee
         self.destination = destination
 
 
     def get_TrackingCode(self):
-        return self._trackingcode
+        return self.__trackingcode
 
 
     def get_Description(self):
-        return self._description
+        return self.__description
 
 
     def set_Description(self, value):
         if value and len(value.strip()) > 0:
-            self._description = value.strip()
+            self.__description = value.strip()
         else:
             print('Description cannot be empty')
 
     def get_Weight(self):
-        return self._weight
+        return self.__weight
 
 
     def set_Weight(self, value):
         if value > 0:
-            self._weight = value
+            self.__weight = value
         else:
             print('Weights cannot be negative nor equal zero')
 
 
     def get_DeliveryFee(self):     # can see the balance
-        return self._deliveryfee
+        return self.__deliveryfee
 
 
     def _set_DeliveryFee(self, value):  # no setter
         if value >= 0:
-            self._deliveryfee = value
+            self.__deliveryfee = value
         else:
             print('Delivery fee must be greater than zero')
 
@@ -71,34 +71,34 @@ class Shipment:
         self.destination = value
 
     def get_EstimatedCost(self):
-        return self._deliveryfee + (self._weight * 5)
+        return self.__deliveryfee + (self._weight * 5)
     def UpdateDeliveryFee(self,newFee):
         if newFee > 0:
-            self._deliveryfee = newFee
+            self.__deliveryfee = newFee
         else:
             print("Delivery fee must be greater than zero")
 
     def  PrintShipment(self):
-        print(f'TrackingCode:{self._trackingcode}')
-        print(f'Description:{self._description}')
-        print(f'Weight:{self._weight}KG')
-        print(f'DeliveryFee:{self._deliveryfee}EGP')
+        print(f'TrackingCode:{self.__trackingcode}')
+        print(f'Description:{self.__description}')
+        print(f'Weight:{self.__weight}KG')
+        print(f'DeliveryFee:{self.__deliveryfee}EGP')
         print(f'Destination:{self.destination}')
         print(f'EstimatedCost:{self.get_EstimatedCost()}EGP')
 
 
 class DeliveryCenter:
   def __init__(self):
-    self._Shipment=[]
+    self.__Shipment=[]
   def __getitem__(self,index):
-    if 0<= index <len(self._Shipment):
+    if 0<= index <len(self.__Shipment):
       return self._Shipment[index]
     return None
   def __setitem__(self,index,value):
-    if 0<= index<len(self._Shipment):
-        self._Shipment[index] = value
+    if 0<= index<len(self.__Shipment):
+        self.__Shipment[index] = value
   def AddShipment(self,shipment):
-        self._Shipment.append(shipment)
+        self.__Shipment.append(shipment)
         return True
 
 
@@ -164,7 +164,7 @@ class ExpressShipment(Shipment):
         self.set_ExtraFee(extraFee)
 
         def get_ExtraFee(self):
-            return self._extraFee
+            return self.__extraFee
         def set_ExtraFee(self, value):
             if extraFee<=0:
                self.extraFee=0
@@ -173,14 +173,14 @@ class ExpressShipment(Shipment):
                 self.extraFee=extraFee
 
         def get_EstimatedCost(self):
-            return  self._deliveryfee + (self._weight * 5)
+            return  self.__deliveryfee + (self.__weight * 5)
 
         def PrintShipment(self):
             print('===================== Express Shipment ======================')
-            print(f"Tracking Code  : {self._trackingcode}")
-            print(f"Description    : {self._description}")
-            print(f"Weight         : {self._weight} KG")
-            print(f"Delivery Fee   : {self._deliveryfee} EGP")
+            print(f"Tracking Code  : {self.__trackingcode}")
+            print(f"Description    : {self.__description}")
+            print(f"Weight         : {self.__weight} KG")
+            print(f"Delivery Fee   : {self.__deliveryfee} EGP")
             print(f"Extra Fee      : {self.get_ExtraFee()} EGP")
             print(f"Destination    : {self.destination}")
             print(f"Estimated Cost : {self.get_EstimatedCost()} EGP")
@@ -195,32 +195,32 @@ class InternationalShipment(Shipment):
         self.set_CustomsFee(customsFee)
 
         def get_DestinationCountry(self):
-            return self._destinationCountry
+            return self.__destinationCountry
 
         def set_DestinationCountry(self, value):
             if value and len(value.strip()) > 0:
-                self._destinationCountry = value.strip()
+                self.__destinationCountry = value.strip()
             else:
                 print("Destination Country cannot be empty")
 
         def get_CustomsFee(self):
-            return self._customsFee
+            return self.__customsFee
 
         def set_CustomsFee(self, value):
             if value >= 0:
-                self._customsFee = value
+                self.__customsFee = value
             else:
                 print("Customs Fee cannot be negative")
 
         def get_EstimatedCost(self):
-            return self._deliveryfee + (self._weight * 5) + self._customsFee
+            return self.__deliveryfee + (self.__weight * 5) + self.__customsFee
 
         def PrintShipment(self):
             print("\n========== International Shipment ==========")
-            print(f"Tracking Code       : {self._trackingcode}")
-            print(f"Description         : {self._description}")
-            print(f"Weight              : {self._weight} KG")
-            print(f"Delivery Fee        : {self._deliveryfee} EGP")
+            print(f"Tracking Code       : {self.__trackingcode}")
+            print(f"Description         : {self.__description}")
+            print(f"Weight              : {self.__weight} KG")
+            print(f"Delivery Fee        : {self.__deliveryfee} EGP")
             print(f"Destination Country : {self.get_DestinationCountry()}")
             print(f"Customs Fee         : {self.get_CustomsFee()} EGP")
             print(f"Destination Address : {self.destination}")
