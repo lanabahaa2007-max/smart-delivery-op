@@ -126,11 +126,12 @@ def main():
    trackingcode=input('Enter a tracking code to search:')
    found=False
    for i in range(3):
-       if center[i] and center[i].get_TrackingCode == trackingcode:
+       if center[i] and center[i].get_TrackingCode() == trackingcode:
           print(f'Shipment found: {trackingcode}-{center[i].get_Description}')
+           center[i].PrintShipment()
           found=True
           break
-       else:
+       if not found:
         print("Shipment not found.")
 print("--- DeliveryAddress Copy Behavior ---")
 addr1=DeliveryAddress('Cairo','Hegaz',81)
@@ -148,7 +149,7 @@ if __name__ == "__main__":
 
 
 class StandardShipment(Shipment):
-    def __int__(self,trackingcode,descrption,weight,deliveryfee,destination):
+    def __init__(self,trackingcode,descrption,weight,deliveryfee,destination):
         super().__init__(trackingcode,descrption,weight,deliveryfee,destination)
 
 
@@ -163,27 +164,27 @@ class ExpressShipment(Shipment):
 
         self.set_ExtraFee(extraFee)
 
-        def get_ExtraFee(self):
-            return self.__extraFee
-        def set_ExtraFee(self, value):
-            if extraFee<=0:
-               self.extraFee=0
-               print('Extra Fee cannot be negative or equal zero')
-            else:
-                self.extraFee=extraFee
+    def get_ExtraFee(self):
+        return self.__extraFee
+    def set_ExtraFee(self, value):
+        if extraFee<=0:
+           self.extraFee=0
+           print('Extra Fee cannot be negative or equal zero')
+        else:
+           self.extraFee=extraFee
 
-        def get_EstimatedCost(self):
-            return  self.__deliveryfee + (self.__weight * 5)
+     def get_EstimatedCost(self):
+         return  self.__deliveryfee + (self.__weight * 5)
 
-        def PrintShipment(self):
-            print('===================== Express Shipment ======================')
-            print(f"Tracking Code  : {self.__trackingcode}")
-            print(f"Description    : {self.__description}")
-            print(f"Weight         : {self.__weight} KG")
-            print(f"Delivery Fee   : {self.__deliveryfee} EGP")
-            print(f"Extra Fee      : {self.get_ExtraFee()} EGP")
-            print(f"Destination    : {self.destination}")
-            print(f"Estimated Cost : {self.get_EstimatedCost()} EGP")
+     def PrintShipment(self):
+         print('===================== Express Shipment ======================')
+         print(f"Tracking Code  : {self.__trackingcode}")
+         print(f"Description    : {self.__description}")
+         print(f"Weight         : {self.__weight} KG")
+         print(f"Delivery Fee   : {self.__deliveryfee} EGP")
+         print(f"Extra Fee      : {self.get_ExtraFee()} EGP")
+         print(f"Destination    : {self.destination}")
+         print(f"Estimated Cost : {self.get_EstimatedCost()} EGP")
 
 
 
@@ -194,37 +195,37 @@ class InternationalShipment(Shipment):
         self.set_DestinationCountry(destinationCountry)
         self.set_CustomsFee(customsFee)
 
-        def get_DestinationCountry(self):
-            return self.__destinationCountry
+    def get_DestinationCountry(self):
+        return self.__destinationCountry
 
-        def set_DestinationCountry(self, value):
-            if value and len(value.strip()) > 0:
-                self.__destinationCountry = value.strip()
-            else:
-                print("Destination Country cannot be empty")
+    def set_DestinationCountry(self, value):
+        if value and len(value.strip()) > 0:
+            self.__destinationCountry = value.strip()
+        else:
+             print("Destination Country cannot be empty")
 
-        def get_CustomsFee(self):
-            return self.__customsFee
+     def get_CustomsFee(self):
+        return self.__customsFee
 
-        def set_CustomsFee(self, value):
-            if value >= 0:
-                self.__customsFee = value
-            else:
-                print("Customs Fee cannot be negative")
+     def set_CustomsFee(self, value):
+        if value >= 0:
+            self.__customsFee = value
+        else:
+            print("Customs Fee cannot be negative")
 
-        def get_EstimatedCost(self):
-            return self.__deliveryfee + (self.__weight * 5) + self.__customsFee
+     def get_EstimatedCost(self):
+         return self.__deliveryfee + (self.__weight * 5) + self.__customsFee
 
-        def PrintShipment(self):
-            print("\n========== International Shipment ==========")
-            print(f"Tracking Code       : {self.__trackingcode}")
-            print(f"Description         : {self.__description}")
-            print(f"Weight              : {self.__weight} KG")
-            print(f"Delivery Fee        : {self.__deliveryfee} EGP")
-            print(f"Destination Country : {self.get_DestinationCountry()}")
-            print(f"Customs Fee         : {self.get_CustomsFee()} EGP")
-            print(f"Destination Address : {self.destination}")
-            print(f"Estimated Cost      : {self.get_EstimatedCost()} EGP")
+     def PrintShipment(self):
+         print("\n========== International Shipment ==========")
+         print(f"Tracking Code       : {self.__trackingcode}")
+         print(f"Description         : {self.__description}")
+         print(f"Weight              : {self.__weight} KG")
+         print(f"Delivery Fee        : {self.__deliveryfee} EGP")
+         print(f"Destination Country : {self.get_DestinationCountry()}")
+         print(f"Customs Fee         : {self.get_CustomsFee()} EGP")
+         print(f"Destination Address : {self.destination}")
+         print(f"Estimated Cost      : {self.get_EstimatedCost()} EGP")
 
 class DeliveryCenter:
     def __init__(self, centerName):
@@ -257,12 +258,18 @@ class DeliveryCenter:
                 return True
 
         return False
+    def SearchShipment(self,trackingcode):
+        for shipment in self.__Shipments:
+            if shipment.get_TrackingCode()==trackingcode:
+                return shipment
+        return None
+        
 
     def PrintAllShipments(self):
 
-        print("================================")
+print("================================")
         print(f"Delivery Center: {self.CenterName}")
-        print("================================")
+print("================================")
 
         if len(self.__Shipments) == 0:
             print("No shipments available.")
@@ -270,7 +277,7 @@ class DeliveryCenter:
 
         for shipment in self.__Shipments:
             shipment.PrintShipment()
-            print("--------------------------------")
+print("--------------------------------")
 
 
 
