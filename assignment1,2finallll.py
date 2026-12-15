@@ -76,6 +76,47 @@ class Shipment:
         print(f'DeliveryFee:{self.__deliveryfee}EGP')
         print(f'Destination:{self.destination.GetFullAddess()}')
         print(f'EstimatedCost:{self.get_EstimatedCost()}EGP')
+def main():
+   center = DeliveryCenter()
+   for i in range(3):
+      print(f'Enter Shipment {i+1} Data')
+      trackingcode=input('Tracking code:')
+      description=input('Description:')
+      weight=float(input('Weight:'))
+      deliveryfee=float(input('Delivery Fee:'))
+      city=input('City:')
+      street=input('Street:')
+      buildingnumber=int(input('Building Number:'))
+      address=DeliveryAddress(city,street,buildingnumber)
+      shipment=Shipment(trackingcode,description,weight,deliveryfee,address)
+      if center.AddShipment(shipment):
+        print('Shipment added successfully.')
+   print('---All Shipments')
+   for i in range(3):
+      print(f'Ship{i+1}:')
+      center[i].PrintShipment()
+      print()
+
+   trackingcode=input('Enter a tracking code to search:')
+   found=False
+   for i in range(3):
+       if center[i] and center[i].get_TrackingCode == trackingcode:
+          print(f'Shipment found: {trackingcode}-{center[i].Description}')
+          found=True
+          break
+       else:
+        print("Shipment not found.")
+print("--- DeliveryAddress Copy Behavior ---")
+addr1=DeliveryAddress('Cairo','Hegaz',81)
+print('Before:')
+print('addr1:',addr1.GetFullAddess())
+addr1=addr2
+print('addr2:',addr2.GetFullAddess())
+addr2.city='Menoufia'
+print('After:')
+print(f'addr1:{addr1.GetFullAddess()}')
+print(f'addr2:{addr2.GetFullAddess()}')
+
 
 
 class StandardShipment(Shipment):
